@@ -1,0 +1,40 @@
+import React, { useEffect, useState } from "react";
+import { Container, PostForm } from "../components";
+import appwriteService from "../appwrite/config";
+import { useNavigate, useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
+
+function EditPost() {
+  const [post, setPost] = useState(null);
+  const { slug } = useParams();
+  const navigate = useNavigate();
+  const userData = useSelector((state) => state.auth?.userData);
+
+  useEffect(() => {
+    if (slug) {
+      appwriteService.getPost(slug).then((fetchedPost) => {
+        if (fetchedPost) {
+          if (userData && fetchedPost.userID !== userData.$id) {
+            navigate("/");
+            return;
+          }
+          setPost(fetchedPost);
+        } else {
+          navigate("/");
+        }
+      });
+    } else {
+      navigate("/");
+    }
+  }, [slug, navigate, userData]);
+
+  return post ? (
+    <div className="py-8">
+      <Container>
+        <PostForm post={post} />
+      </Container>
+    </div>
+  ) : null;
+}
+
+export default EditPost;
