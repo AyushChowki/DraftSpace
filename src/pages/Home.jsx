@@ -28,10 +28,10 @@ function Home() {
         <Container>
           <div className="max-w-xl mx-auto bg-white border border-slate-200 rounded-3xl p-10 text-center shadow-sm">
             <span className="inline-block px-3 py-1 mb-3 text-xs font-semibold tracking-wide uppercase text-blue-700 bg-blue-50 rounded-full">
-              DraftSpace
+              MyDraftSpace
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              {authStatus ? "No posts published yet" : "Welcome to DraftSpace"}
+              {authStatus ? "No posts published yet" : "Welcome to MyDraftSpace"}
             </h1>
             <p className="mt-2 text-sm text-slate-600">
               {authStatus
@@ -64,7 +64,7 @@ function Home() {
               Latest Stories
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-              Explore DraftSpace
+              Explore MyDraftSpace
             </h1>
           </div>
           {authStatus && (
