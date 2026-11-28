@@ -24,9 +24,9 @@ function App() {
   }, []);
 
   return !loading ? (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen w-full flex flex-col bg-slate-50">
       <Header />
-      <main className="flex-1 w-full">
+      <main className="w-full flex-1 px-6 sm:px-10 lg:px-16 py-8">
         <Outlet />
       </main>
       <Footer />

@@ -21,7 +21,7 @@ function AllPosts() {
   };
 
   return (
-    <div className="w-full py-10">
+    <div className="w-[80%] max-w-6xl mx-auto px-4">
       <Container>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-4 border-b border-slate-200">
           <div>
