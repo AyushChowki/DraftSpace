@@ -26,7 +26,7 @@ function App() {
   return !loading ? (
     <div className="min-h-screen w-full flex flex-col bg-slate-50">
       <Header />
-      <main className="w-full flex-1 px-6 sm:px-10 lg:px-16 py-8">
+      <main className="w-full flex-1 px-4 sm:px-8 lg:px-12 py-8"> {/* EDITED: adjusted side padding */}
         <Outlet />
       </main>
       <Footer />
